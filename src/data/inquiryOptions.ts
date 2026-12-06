@@ -1,0 +1,51 @@
+export const budgetOptions = [
+  'Under ₹1.5 lakh (about $2,000)',
+  '₹1.5 – 4 lakh ($2,000 – $5,000)',
+  '₹4 – 10 lakh ($5,000 – $12,000)',
+  '₹10 – 25 lakh ($12,000 – $30,000)',
+  '₹25 lakh and above ($30,000+)',
+  'Not sure yet',
+] as const
+
+export const timelineOptions = [
+  'As soon as possible',
+  'Within 1 month',
+  '1 – 3 months',
+  '3 – 6 months',
+  'Flexible',
+] as const
+
+/** India first, then alphabetical. */
+export const countryOptions = [
+  'India',
+  'Australia',
+  'Bangladesh',
+  'Canada',
+  'France',
+  'Germany',
+  'Hong Kong',
+  'Indonesia',
+  'Ireland',
+  'Italy',
+  'Japan',
+  'Kenya',
+  'Malaysia',
+  'Nepal',
+  'Netherlands',
+  'New Zealand',
+  'Nigeria',
+  'Oman',
+  'Philippines',
+  'Qatar',
+  'Saudi Arabia',
+  'Singapore',
+  'South Africa',
+  'Spain',
+  'Sri Lanka',
+  'Sweden',
+  'Switzerland',
+  'United Arab Emirates',
+  'United Kingdom',
+  'United States',
+  'Other',
+] as const

@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+
+/* Webnext — warm ivory, soft taupe and restrained rose-gold design system. */
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* --color-ink-950: #F8F5F1; */
+  --color-ink-950: #FFFFFF;
+  --color-ink-900: #FFFFFF;
+  /* --color-ink-900: #F0EAE4; */
+  --color-ink-800: #EAE1DA;
+  --color-ink-700: #DED1C8;
+
+  --color-line: rgb(83 62 53 / 0.12);
+  --color-line-strong: rgb(83 62 53 / 0.22);
+
+  --color-violet: #A56E61;
+  --color-violet-soft: #D9B6A9;
+  --color-sky: #946457;
+
+  --color-text: #332B29;
+  --color-muted: #766963;
+  --color-subtle: #9A8C84;
+
+  --color-rose-light: #E8D2CA;
+  --color-rose-dark: #87564C;
+  --color-surface: #FFFFFF;
+
+  --breakpoint-xs: 30rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink-950);
+    color: var(--color-text);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
+    background: var(--color-ink-950);
+    color: var(--color-text);
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: #D9B6A9;
+    color: #332B29;
+  }
+  :focus-visible {
+    outline: 2px solid #B77E70;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .display-1 {
+    font-size: clamp(2.75rem, 7.2vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    font-weight: 600;
+  }
+  .display-2 {
+    font-size: clamp(2.1rem, 4.6vw, 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    font-weight: 600;
+  }
+  .display-3 {
+    font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+  }
+  .lead {
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    line-height: 1.65;
+    color: var(--color-muted);
+    max-width: 58ch;
+  }
+  .prose-body { color: var(--color-muted); max-width: 64ch; }
+  .rule { border-top: 1px solid var(--color-line); }
+  .grid-faint {
+    background-image:
+      linear-gradient(to right, rgb(83 62 53 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(83 62 53 / 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: #FFFFFF;
+  color: #332B29;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: top 0.15s;
+}
+.skip-link:focus { top: 1rem; }
+
+/* Native controls inherit the warm light palette. */
+input, select, textarea {
+  color-scheme: light;
+}
